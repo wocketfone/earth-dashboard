@@ -1,5 +1,5 @@
 {
- "made": "2026-11-28T16:18:51.170Z",
+ "made": "2026-11-28T17:00:19.952Z",
  "era": 0,
  "tubes": {
   "LITHO": {
@@ -21,39 +21,39 @@
   },
   "OCEAN": {
    "ok": true,
-   "source": "ocean-ncei",
+   "source": "ocean-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-10-15",
-   "about": "Today and 90 days are degrees above the same months of the last ten years. Year is the level; normal is 0.538. This is the monthly backup, because the daily source failed: This operation was aborted.",
+   "latest": "2026-11-26",
+   "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 20.426.",
    "values": [
-    0.389,
-    0.337,
-    0.9441666666666668
+    0.4632733333333334,
+    0.45102666666666735,
+    20.88831506849317
    ],
    "positions": [
-    2.593,
-    2.247,
-    1.354
+    3.088,
+    3.007,
+    1.541
    ],
-   "digits": "876"
+   "digits": "886"
   },
   "ATMOS": {
    "ok": true,
-   "source": "atmos-gistemp",
+   "source": "atmos-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-10-15",
-   "about": "Today and 90 days are degrees above the same months of the last ten years. Year is the level; normal is 0.727. This is the monthly backup, because the daily source failed: This operation was aborted.",
+   "latest": "2026-11-26",
+   "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 14.5.",
    "values": [
-    0.5050000000000001,
-    0.4403333333333334,
-    1.245
+    0.8203466666666674,
+    0.46535444444444884,
+    15.04570684931507
    ],
    "positions": [
-    3.367,
-    2.936,
-    1.727
+    4.102,
+    2.327,
+    1.819
    ],
-   "digits": "987"
+   "digits": "977"
   },
   "CRYO": {
    "ok": true,
@@ -73,7 +73,7 @@
    "digits": "333"
   },
   "CHEMO": {
-   "ok": true,
+   "ok": false,
    "source": "chemo-daily",
    "unit": "ppm",
    "latest": "2026-11-27",
@@ -87,7 +87,8 @@
     1.875,
     1.839
    ],
-   "digits": "777"
+   "digits": "777",
+   "note": "Holding the last reading. fetch failed"
   },
   "CYCLO": {
    "ok": true,
@@ -162,22 +163,22 @@
  },
  "frame": {
   "v": 1,
-  "seq": 79,
-  "made": "2026-11-28T16:18:51.170Z",
+  "seq": 80,
+  "made": "2026-11-28T17:00:19.952Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
   "glow": "",
   "d": [
    "889379664",
-   "578379665",
+   "587379665",
    "467376776",
    "555555555"
   ],
   "slow": [
-   "011001110",
-   "000000000",
-   "000000000",
+   "000011110",
+   "000010000",
+   "000010000",
    "000000000"
   ]
  }
