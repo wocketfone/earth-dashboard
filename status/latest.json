@@ -1,5 +1,5 @@
 {
- "made": "2026-12-01T15:28:07.031Z",
+ "made": "2026-12-01T19:34:03.949Z",
  "era": 0,
  "tubes": {
   "LITHO": {
@@ -9,8 +9,8 @@
    "latest": "2026-12-01",
    "values": [
     7971596335472.751,
-    48970800596860080,
-    225079361990534100
+    48967995566539440,
+    225076556960213470
    ],
    "positions": [
     -1.654,
@@ -110,17 +110,17 @@
    "ok": true,
    "source": "power-ember",
    "unit": "TWh a year",
-   "latest": "2026-09-15",
+   "latest": "2026-10-15",
    "about": "Today and 90 days are the change from the same months a year earlier, in percent. Year is the total over the last twelve months; normal is 21457.",
    "values": [
-    3.0815664511106844,
-    2.899083903992139,
-    31819.601000000006
+    2.306633163323246,
+    3.0731068886574286,
+    31881.251000000004
    ],
    "positions": [
-    1.541,
-    1.45,
-    1.932
+    1.153,
+    1.537,
+    1.943
    ],
    "digits": "667"
   },
@@ -128,19 +128,19 @@
    "ok": true,
    "source": "power-ember",
    "unit": "percent of electricity",
-   "latest": "2026-09-15",
+   "latest": "2026-10-15",
    "about": "Today and 90 days are the change in the share from the same months a year earlier, in percentage points. Year is the share over the last twelve months; normal is 20.95.",
    "values": [
-    0.689892075369805,
-    1.5396457554475305,
-    35.21085635234709
+    1.7072167634980744,
+    1.4647176716690353,
+    35.337791481269036
    ],
    "positions": [
-    0.69,
-    1.54,
-    2.377
+    1.707,
+    1.465,
+    2.398
    ],
-   "digits": "667"
+   "digits": "767"
   },
   "SOLAR": {
    "ok": true,
@@ -162,14 +162,14 @@
  },
  "frame": {
   "v": 1,
-  "seq": 99,
-  "made": "2026-12-01T15:28:07.031Z",
+  "seq": 100,
+  "made": "2026-12-01T19:34:03.949Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
   "glow": "",
   "d": [
-   "389379665",
+   "389379675",
    "587379665",
    "467376776",
    "555555555"
