@@ -34,6 +34,7 @@ A job on GitHub runs twice an hour. It reads each data source, works out the dig
 | Probe data sources | Tests each source and writes a report | By hand only |
 | Rehearse a reset | Pretends a reset is due and reports what would happen. Changes nothing the instrument reads | By hand only |
 | Publish the emulator | Puts the emulator on the web | Whenever the emulator changes |
+| Firmware | Tests the controller code and builds it for the ESP32 | Whenever the firmware or its test files change |
 
 To run one by hand: open the **Actions** tab, pick the job, and press **Run workflow**.
 
@@ -46,6 +47,7 @@ To run one by hand: open the **Actions** tab, pick the job, and press **Run work
 - `data/cache/`: kept copies of three large source files, so they're fetched once a day and still answer if their source is down.
 - `data/year-history.csv`: one line a day, used to decide when the scale needs resetting.
 - `docs/firmware-brief.md`: what the instrument's own board has to do, on one page.
+- `firmware/`: the controller code for the ESP32, and its tests. `firmware/README.md` explains it.
 - `public/test/`: made-up frames for bench testing a board. `index.json` in that folder lists them and says what each should do.
 - `docs/sequences/`: recordings of exactly what the tubes do in twelve situations, for checking firmware against.
 - `site/start/`: the start-here page for whoever inherits the instrument. It's a draft until the instrument is built.
@@ -78,7 +80,7 @@ To test changes on your own computer, install Node.js and run the test files in 
 ## What isn't finished?
 
 - **The reset colours are placeholders.** They're the `GLOWS` list near the top of `fetcher/build.js`.
-- **The instrument's own firmware isn't in this repository.** That's being written by Oscilloclock.
+- **The controller firmware is a baseline.** It's in `firmware/` and runs on a bare ESP32, but the driver for Aaron's display modules is still to come.
 
 
 ## Who made it?

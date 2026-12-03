@@ -1,0 +1,33 @@
+# Tests the controller code on a desktop against the bench files and the recorded sequences, then builds it for the ESP32.
+# Runs whenever the firmware, the test files, the recordings or the emulator change, or by hand.
+name: Firmware
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['firmware/**', 'public/test/**', 'docs/sequences/**', 'emulator/earth-dashboard-emulator.html', '.github/workflows/firmware.yml']
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: 22 }
+      - name: Desktop tests
+        run: node firmware/test/run-tests.js
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.12' }
+      - uses: actions/cache@v4
+        with:
+          path: ~/.platformio
+          key: pio-${{ hashFiles('firmware/platformio.ini') }}
+      - name: Build for the ESP32
+        run: |
+          pip install -q platformio
+          cd firmware && pio run

@@ -4,6 +4,8 @@ This is what the board has to do, on one page. The reasons are in the longer not
 
 Everything here can be watched in the emulator at https://wocketfone.github.io/earth-dashboard/. Its timings are still being tuned by eye, so please keep them as settings.
 
+The ESP32 does all of it, in C++ on the Arduino framework. The baseline code is in `firmware/`, tested against the files and recordings below.
+
 ## What does the board fetch?
 
 One small JSON file, under 300 bytes, over HTTPS:
@@ -19,7 +21,7 @@ One small JSON file, under 300 bytes, over HTTPS:
 ```
 
 - **`d`** is four strings, for buttons 1 to 4. Each has nine characters, one per tube. A character is `1` to `9`, or `-` for a dark tube.
-- **`slow`** is four strings in the same layout. A `1` lights that tube's marker lamp on that button.
+- **`slow`** is four strings in the same layout, each `0` or `1`. The marker lamps were dropped, so the board checks `slow` but doesn't use it.
 - **Tube order in every string:** LITHO, OCEAN, ATMOS, CRYO, CHEMO, CYCLO, ANTH, PALIN, SOLAR.
 - **`poll`** is how many seconds to wait before fetching again.
 - **`seq`** goes up whenever anything changes. If it matches the last one seen for the same scale, there's nothing to do.
@@ -51,7 +53,6 @@ Every press of buttons 1 to 4 runs the same sequence on all nine tubes together.
 | Idle | Hold at 5 | 2 s |
 | Walk out | Each tube steps one digit a beat toward its reading | 700 ms a beat |
 
-- **The marker lamps go out at the press** and come back, for the new button, on the first beat of the walk.
 - **A tube whose reading is `-`** sweeps and idles with the rest, then goes dark on the first beat of the walk.
 - **A tube never skips a digit** on the walk. The longest walk is four beats.
 - **A press during the sweep or the idle** doesn't restart anything. It only changes which button's readings the walk goes to.
@@ -60,15 +61,16 @@ Every press of buttons 1 to 4 runs the same sequence on all nine tubes together.
 
 ## What else does it do?
 
-- **New data while resting.** No sweep. Each tube that changed steps one digit a beat, 700 ms a beat, starting at once. The lamps change at once.
-- **Sleep.** When the motion sensor says nobody's there, blank every tube and lamp.
+- **New data while resting.** No sweep. Each tube that changed steps one digit a beat, 700 ms a beat, starting at once.
+- **Sleep.** When the motion sensor has seen nobody for ten minutes, blank every tube, every LED and the reset lamp.
 - **Wake.** On motion, run the full sequence with a 5 s idle. A button press while asleep does the same, for that button.
-- **Lamp test.** Holding any button for 3 s shows 0 to 9 on every tube, 1 s a digit, with the lamps off. Then every tube goes straight back to its reading. It also wakes a sleeping board.
+- **Lamp test.** Holding any button for 3 s shows 0 to 9 on every tube, 1 s a digit. Then every tube goes straight back to its reading. It also wakes a sleeping board.
 - **Power-up.** Show the last good frame from flash, as for a wake, before WiFi is back.
+- **Losing contact.** If no good file has arrived for 72 hours, or the file's `made` time is more than 72 hours behind the server's clock, every tube walks to 0, one digit a beat. 0 is never a reading, so it can only mean that. The next good file walks them back. The bench test files have fixed dates, so the second check is off for them.
 
 ## How does the reset work?
 
-1. When `ready` is true in the file the board is on, light the lamp by the covered button.
+1. When `ready` is true in the file the board is on, fetch the next scale's file too. Once it has passed the checks, light the lamp by the covered button.
 2. If the covered button is pressed while that lamp is lit, add 1 to the stored scale number, fetch `frame-N.json` for the new number, and run the full sequence with a 5 s idle.
 3. If the lamp isn't lit, the covered button does nothing.
 4. `glow` is the colour for the light at the base of each tube. Empty means off. It's empty on scale 0.
@@ -96,6 +98,5 @@ The emulator's address box offers all of them, so you can see what each should d
 
 ## What isn't settled?
 
-- **Losing contact.** We'd like the board to hold its last readings and light all nine lamps when it hasn't fetched for a long time. How long, and how the board judges it, is question 20 in the notes.
-- **A dead digit.** If the board can sense a tube failing to strike, we'd like to know. What it does about it isn't decided.
-- **Which chip does what.** Whether the Wave or the ESP32 fetches the file is your call. If the digits travel over the serial link, tell us the message format you'd like.
+- **The message to the display modules.** The tubes sit on Aaron's modules, one per tube, chained on a serial line. The calls are "tube N, show digit D, LED colour" and "tube N, blank, LED colour". The bytes on the wire are Aaron's to define.
+- **A dead digit.** Each module will sense whether its tube struck. What the board does about a dead digit isn't decided.
