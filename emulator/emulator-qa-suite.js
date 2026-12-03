@@ -1,6 +1,8 @@
-const {chromium}=require('playwright');const fs=require('fs');
+// Run from anywhere: node emulator/emulator-qa-suite.js [page.html]. Needs Playwright, installed locally or globally (npm i -g playwright).
+const fs=require('fs'),path=require('path'),ROOT=path.join(__dirname,'..');
+const {chromium}=(()=>{try{return require('playwright')}catch(e){return require(path.join(require('child_process').execSync('npm root -g').toString().trim(),'playwright'))}})();
 (async()=>{const b=await chromium.launch();
-const html='<!doctype html><html><head><meta charset=utf-8></head><body>'+fs.readFileSync(process.argv[2]||'earth-dashboard-emulator.html','utf8')+'</body></html>';
+const html='<!doctype html><html><head><meta charset=utf-8></head><body>'+fs.readFileSync(process.argv[2]||path.join(__dirname,'earth-dashboard-emulator.html'),'utf8')+'</body></html>';
 let pass=0,fail=0;const fails=[];
 const ok=(c,msg)=>{if(c)pass++;else{fail++;if(fails.length<40)fails.push(msg)}};
 const eq=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
@@ -112,7 +114,7 @@ for(const when of ['sweep','idle','walk','walk2']){const p=await fresh();await p
  await p.check('#cover');await p.click('#reset');await p.adv(1);s=await p.st();ok(s.phase==='rest'&&eq(s.sel,[1,2,3,4,5,6,7,8,9]),'T17 ready but no newer file to fetch: nothing happens');
  await p.press(2);await p.adv(14);s=await p.st();ok(eq(s.sel,[5,-1,5,-1,5,-1,5,-1,5]),'T17 dashes are dark: '+s.sel);ok(eq(s.lit,[5,-1,5,-1,5,-1,5,-1,5]),'T17 dark tubes have no glow');await p.close()}
 // T18 files made by the fetcher's code are accepted by the emulator, and the emulator's files pass the fetcher's checks
-{const m=require('/home/claude/earth/fetcher/mapping.js');const p=await fresh();let s=5;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};let bad=0,mism=0,prev=null;
+{const m=require(path.join(ROOT,'fetcher','mapping.js'));const p=await fresh();let s=5;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647};let bad=0,mism=0,prev=null;
  for(let n=0;n<200;n++){const pos=[0,1,2].map(()=>Array.from({length:9},()=>rnd()<0.1?null:(rnd()-0.5)*12));const f=m.buildFrame({seq:n,made:'2026-11-13T06:00:00Z',positions:pos,previous:prev});prev=f.d;const r=await p.evaluate(t=>{const x=window.__emu.parseFrame(t);return x.error?{error:x.error}:{frame:x.frame}},JSON.stringify(f));if(r.error)bad++;else f.d.forEach((row,b)=>[...row].forEach((c,i)=>{if((c==='-'?null:+c)!==r.frame[b][i])mism++}))}
  ok(bad===0,'T18 200 fetcher-built files accepted by the emulator: '+bad+' rejected');ok(mism===0,'T18 digits read back identically');
  for(const k in SCEN){ok(m.validateFrame(SCEN[k].file)===null,`T18 emulator file ${k} passes the fetcher's checks`);if(SCEN[k].next)ok(m.validateFrame(SCEN[k].next)===null,`T18 emulator file ${k} era 1 passes`)}
@@ -241,7 +243,7 @@ for(const scheme of ['light','dark'])for(const w of [1120,400]){const p=await b.
  await p.click('#sleep');await p.adv(0.5);s=await p.st();ok(s.eye.every(e=>e.every(v=>v<0.005)),'T26 asleep, nothing is drawn lit');
  await p.check('#rawglow');ok((await p.st()).raw===true,'T26 the switch turns the raw pulse on');ok(p.errs.length===0,'T26 no script errors');await p.close()}
 // T27 the bench test files: the emulator's checks agree with the index, file by file, and the page links to them
-{const TD='/home/claude/earth-dashboard/public/test/',idx=JSON.parse(fs.readFileSync(TD+'index.json','utf8'));const p=await fresh();await p.adv(8);
+{const TD=path.join(ROOT,'public','test')+'/',idx=JSON.parse(fs.readFileSync(TD+'index.json','utf8'));const p=await fresh();await p.adv(8);
  for(const e of idx.files){if(/no-such-file/.test(e.file))continue;const body=fs.readFileSync(TD+e.file,'utf8'),r=await p.evaluate(t=>{const r=window.__emu.parseFrame(t);return r.error||null},body);
    ok(e.expect==='accept'?r===null:r!==null,`T27 ${e.file}: the emulator ${e.expect}s it (${r})`)}
  const opts=await p.evaluate(()=>[...document.querySelectorAll('#addresses option')].map(o=>o.value));ok(opts.length===idx.files.length+1&&idx.files.every(e=>opts.includes(idx.base+e.file)),'T27 every test file is offered in the address box: '+opts.length);
