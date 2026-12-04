@@ -66,7 +66,7 @@ Every press of buttons 1 to 4 runs the same sequence on all nine tubes together.
 - **Wake.** On motion, run the full sequence with a 5 s idle. A button press while asleep does the same, for that button.
 - **Lamp test.** Holding any button for 3 s shows 0 to 9 on every tube, 1 s a digit. Then every tube goes straight back to its reading. It also wakes a sleeping board.
 - **Power-up.** Show the last good frame from flash, as for a wake, before WiFi is back.
-- **Losing contact.** If no good file has arrived for 72 hours, or the file's `made` time is more than 72 hours behind the server's clock, every tube walks to 0, one digit a beat. 0 is never a reading, so it can only mean that. The next good file walks them back. The bench test files have fixed dates, so the second check is off for them.
+- **Losing contact.** If no good file has arrived for a day, or the file's `made` time is more than 26 hours behind the server's clock (the job rewrites it at least every 20 hours, so it has stopped), every tube walks to 0, one digit a beat. 0 is never a reading, so it can only mean that. The next good file walks them back. The bench test files have fixed dates, so the second check is off for them.
 
 ## How does the reset work?
 
@@ -98,5 +98,6 @@ The emulator's address box offers all of them, so you can see what each should d
 
 ## What isn't settled?
 
-- **The message to the display modules.** The tubes sit on Aaron's modules, one per tube, chained on a serial line. The calls are "tube N, show digit D, LED colour" and "tube N, blank, LED colour". The bytes on the wire are Aaron's to define.
-- **A dead digit.** Each module will sense whether its tube struck. What the board does about a dead digit isn't decided.
+- **The message to the display modules.** Each tube sits on its own module, on its own keyed ribbon cable from the motherboard, with its position set by the socket. The calls are "tube N, show digit D, LED colour" and "tube N, blank, LED colour". All nine must be able to change at the same moment, for the sweep. The speed, the bytes and how a module answers are Aaron's to define.
+- **The LED.** It only ever carries the reset colour, set by the controller. A module never changes it by itself.
+- **Faults.** Each module senses whether its tube struck, and whether its supply has failed, and reports that to the ESP32. What the board does about a fault isn't decided; for now it is logged.

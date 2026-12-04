@@ -91,15 +91,18 @@ const last = out => { const s = states(out); return s[s.length - 1]; };
   const s = last(out); ok(s.era === '0' && s.ready === '0', 'ready, but the next scale not fetched yet: lamp unlit, covered button does nothing'); }
 { const out = sim([`store 0 ${put('a.json', F({ ready: true }))}`, 'begin', 'advance 20000', `fetch 0 ${put('a.json', F({ ready: true }))}`, `fetch 1 ${put('n.json', F({ seq: 1, era: 1, glow: '7A5CFF', d: ['666666666', '666666666', '666666666', '111111111'] }))}`, 'advance 100', 'covered', 'advance 20000']);
   const s = last(out); ok(s.era === '1' && s.glow === '7A5CFF' && s.show === '666666666' && s.ready === '0', 'reset: moves to the next scale, its colour and readings'); }
-{ const out = sim([`store 0 ${put('a.json', F())}`, 'begin', 'advance 20000', 'mark', 'advance 259190000', 'advance 20000']);
-  const s = states(out).slice(1); ok(s[0].lost === '1' && Math.abs(s[0].at - (259200000 - 20000)) <= 20 && s[s.length - 1].show === '000000000', 'no good fetch for 72 hours: every tube walks to 0');
+{ const out = sim([`store 0 ${put('a.json', F())}`, 'begin', 'advance 20000', 'mark', 'advance 86390000', 'advance 20000']);
+  const s = states(out).slice(1); ok(s[0].lost === '1' && Math.abs(s[0].at - (86400000 - 20000)) <= 20 && s[s.length - 1].show === '000000000', 'no good fetch for a day: every tube walks to 0');
   ok(s.every((x, i) => i === 0 || x.at - s[i - 1].at >= 690), 'and it walks there one digit a beat'); }
 { const out = sim([`store 0 ${put('a.json', F())}`, 'begin', 'advance 20000', 'servertime 2026-12-05T00:00:00Z', `fetch 0 ${put('a.json', F())}`, 'advance 20000']);
-  ok(last(out).lost === '1' && last(out).show === '000000000', 'a file made more than 72 hours before the server\'s clock counts as lost contact'); }
+  ok(last(out).lost === '1' && last(out).show === '000000000', 'a file made more than 26 hours before the server\'s clock counts as lost contact'); }
 { const out = sim([`store 0 ${put('a.json', F())}`, 'begin', 'advance 20000', 'servertime 2026-12-05T00:00:00Z', `fetch 0 ${put('a.json', F())}`, 'advance 20000'], true);
   ok(last(out).lost === '0', 'with the bench test files the file age is ignored'); }
-{ const out = sim([`store 0 ${put('a.json', F())}`, 'begin', 'advance 20000', 'advance 259200000', 'servertime 2026-12-01T01:00:00Z', `fetch 0 ${put('b.json', F({ seq: 6 }))}`, 'advance 20000']);
+{ const out = sim([`store 0 ${put('a.json', F())}`, 'begin', 'advance 20000', 'advance 86400000', 'servertime 2026-12-01T01:00:00Z', `fetch 0 ${put('b.json', F({ seq: 6 }))}`, 'advance 20000']);
   ok(last(out).lost === '0' && last(out).show === '123456789', 'contact back: the tubes walk back to their readings'); }
+
+{ const out = sim([`store 0 ${put('a.json', F())}`, 'begin', 'advance 20000', 'servertime 2026-12-02T01:00:00Z', `fetch 0 ${put('a.json', F())}`, 'advance 20000']);
+  ok(last(out).lost === '0', 'a file made 25 hours before the server\'s clock is still fresh (the job can run late)'); }
 
 // 4. No tube ever skips a digit, whatever happens. A thousand random runs of presses, frames, sleeps and lamp tests.
 let skips = 0; const rnd = (n => () => (n = (n * 1103515245 + 12345) % 2147483648) / 2147483648)(7);

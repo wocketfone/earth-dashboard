@@ -46,7 +46,7 @@ const char* Controller::onFetched(uint32_t era, const char* text, size_t len, ui
   if (era != era_) return "it's for a scale the board has left";
   lastGood_ = now;
   silent_ = false;
-  fileOld_ = settings_.checkFileAge && serverTime > 0 && serverTime - f.made > (int64_t)settings_.lostContactAfterS;
+  fileOld_ = settings_.checkFileAge && serverTime > 0 && serverTime - f.made > (int64_t)settings_.fileOldAfterS;
   if (have_ && f.seq == cur_.seq) return nullptr;   // nothing has changed
   bool first = !have_;
   if (cur_.ready && !f.ready) haveNext_ = false;

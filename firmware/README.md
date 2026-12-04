@@ -40,12 +40,12 @@ The **Firmware** job on GitHub runs the same tests and builds for the ESP32 when
 ## Where does it differ from the brief?
 
 - **No marker lamps.** They were dropped. The board still checks `slow` but doesn't use it. The one LED under each tube shows `glow`, and is off on the original scale.
-- **Losing contact.** If no good file has arrived for 72 hours, or the file's `made` time is more than 72 hours behind the server's clock (so the job that writes it has stopped), every tube walks to 0. 0 is never a reading, so it can only mean that. A good file brings the readings back.
+- **Losing contact.** If no good file has arrived for a day, or the file's `made` time is more than 26 hours behind the server's clock (so the job that writes it has stopped), every tube walks to 0. 0 is never a reading, so it can only mean that. A good file brings the readings back.
 - **The reset lamp** lights only once the next scale's file has actually been fetched, so pressing the covered button always does something when the lamp is on.
 - **The server's certificate isn't checked.** The file is public and every byte is checked before use. Checking the certificate would risk stranding the board, years from now, on a certificate it doesn't recognise.
 
 ## What's still to come?
 
 - The real display driver, once the module message format is settled with Aaron.
-- What to do when a module reports a digit that didn't strike.
+- What to do when a module reports a digit that didn't strike or a supply fault. For now the board logs it; the LED stays the reset colour.
 - Setting up the WiFi without a computer, for whoever inherits it.

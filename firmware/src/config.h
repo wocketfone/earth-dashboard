@@ -20,7 +20,9 @@
 #define IDLE_AFTER_WAKE_MS 5000
 #define LAMP_TEST_STEP_MS 1000
 #define LAMP_TEST_HOLD_MS 3000      // hold any of the four buttons this long for the lamp test
-#define LOST_CONTACT_AFTER_S (72UL * 3600)   // no fresh data for three days: every tube shows 0
+#define LOST_CONTACT_AFTER_S (24UL * 3600)   // no good fetch for a day: every tube walks to 0
+#define FILE_OLD_AFTER_S (26UL * 3600)       // or the file was made over 26 hours ago by the server's clock: the job that
+                                             // writes it has stopped (it rewrites the file at least every 20 hours)
 #define SLEEP_AFTER_MS (10UL * 60 * 1000)    // nobody seen for ten minutes: everything goes dark
 
 // ---- Pins, for an ESP32-WROOM-32 DevKitC. A proposal: Aaron's board decides. --------------------------------

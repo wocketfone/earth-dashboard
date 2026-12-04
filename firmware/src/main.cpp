@@ -175,6 +175,7 @@ void setup() {
   settings.timings.idleAfterWakeMs = IDLE_AFTER_WAKE_MS;
   settings.timings.lampTestStepMs = LAMP_TEST_STEP_MS;
   settings.lostContactAfterS = LOST_CONTACT_AFTER_S;
+  settings.fileOldAfterS = FILE_OLD_AFTER_S;
   settings.checkFileAge = strstr(FRAME_URL, "/public/test/") == nullptr;
 
   store.begin();
@@ -233,6 +234,10 @@ void loop() {
   }
 
   controller->tick(now);
+  int tube, digit;
+  Display::Fault kind;
+  while (display.readFault(tube, digit, kind))
+    Serial.printf("Module fault: tube %d, digit %d, %s\n", tube, digit, kind == Display::Fault::NoStrike ? "didn't strike" : "supply");
   digitalWrite(RESET_LAMP_PIN, controller->resetLampLit() ? HIGH : LOW);
   delay(2);
 }

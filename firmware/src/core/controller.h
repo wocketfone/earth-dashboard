@@ -23,8 +23,9 @@ class Store {
 
 struct Settings {
   Timings timings;
-  uint32_t lostContactAfterS = 72 * 3600;   // no fresh data for this long, and every tube shows 0
-  bool checkFileAge = true;                 // also count the file's own "made" time (off for the bench test files)
+  uint32_t lostContactAfterS = 24 * 3600;   // no good fetch for this long, and every tube walks to 0
+  uint32_t fileOldAfterS = 26 * 3600;       // or a file made this long before the server's clock: the job has stopped
+  bool checkFileAge = true;                 // the second check is off for the bench test files, which have fixed dates
 };
 
 class Controller {
@@ -76,7 +77,7 @@ class Controller {
   char nextText_[kMaxFrameBytes];
   size_t nextLen_ = 0;
   uint32_t lastGood_ = 0;   // when fresh data last arrived (or power-up)
-  bool fileOld_ = false;    // the server's clock says the file is older than lostContactAfterS
+  bool fileOld_ = false;    // the server's clock says the file is older than fileOldAfterS
   bool silent_ = false;    // no good fetch for lostContactAfterS; latched, and cleared only by a good fetch
   bool lost_ = false;
   bool sentAny_ = false;
