@@ -1,39 +1,39 @@
 {
- "made": "2026-12-05T22:29:16.375Z",
+ "made": "2026-12-06T06:15:36.655Z",
  "era": 0,
  "tubes": {
   "LITHO": {
    "ok": true,
    "source": "litho-usgs",
    "unit": "joules",
-   "latest": "2026-12-05",
+   "latest": "2026-12-06",
    "values": [
-    89125093813374.4,
-    48965791712635496,
-    225435233151294080
+    0,
+    48946952852525600,
+    225429596385431550
    ],
    "positions": [
-    0.813,
+    null,
     -0.032,
-    -0.746
+    -0.747
    ],
-   "digits": "654"
+   "digits": "154"
   },
   "OCEAN": {
    "ok": true,
    "source": "ocean-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 20.426.",
    "values": [
-    0.49210000000000065,
-    0.45853222222221746,
-    20.89688219178084
+    0.4992200000000011,
+    0.45962555555555085,
+    20.898117808219194
    ],
    "positions": [
-    3.281,
-    3.057,
-    1.57
+    3.328,
+    3.064,
+    1.574
    ],
    "digits": "886"
   },
@@ -41,17 +41,17 @@
    "ok": true,
    "source": "atmos-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-03",
+   "latest": "2026-12-04",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 14.5.",
    "values": [
-    0.6040133333333344,
-    0.48749111111111354,
-    15.060435616438356
+    0.5794133333333331,
+    0.4881133333333345,
+    15.061772602739728
    ],
    "positions": [
-    3.02,
-    2.437,
-    1.868
+    2.897,
+    2.441,
+    1.873
    ],
    "digits": "877"
   },
@@ -162,14 +162,14 @@
  },
  "frame": {
   "v": 1,
-  "seq": 114,
-  "made": "2026-12-05T22:29:16.375Z",
+  "seq": 115,
+  "made": "2026-12-06T06:15:36.655Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
   "glow": "",
   "d": [
-   "688279676",
+   "188279676",
    "587379665",
    "467377776",
    "555555555"
