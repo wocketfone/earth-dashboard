@@ -176,7 +176,7 @@ If it stays dark: check the anode/cathode wiring (pins 10 and 3), then the bridg
 ### Step 5. Measure and note (this is what Aaron will want)
 Once the wiring has been checked and works, it's fine to connect the Mac instead of the power bank and use the Serial Monitor.
 
-- **Current.** Hold a digit (type `5`). Meter on DC V across Rk. Current in mA = volts ÷ 6.8. Aim for about 4 mA (27 V); never above 6 mA (41 V). If it's high, swap Rk for 8.2 kΩ or 10 kΩ.
+- **Current.** Hold a digit (type `5`). Meter on DC V across Rk. Current in mA = volts ÷ 6.6 (your two 3.3 kΩ). Aim for about 4 mA (26 V); never above 6 mA (40 V). If it's high, swap Rk for 8.0 kΩ (4.7 + 3.3) or 10 kΩ.
 - **Every digit.** Type `0` to `9` in turn. Does each light cleanly, at the same brightness?
 - **No starter raised.** Type `n`. Does the tube stay dark, or pick a digit at random? (This tells us whether the starters alone can blank a tube, or whether blanking needs the supply switched off, which is what Aaron mentioned.)
 - **The sweep.** Type `s`. Does it look like the emulator's cold start?
