@@ -91,11 +91,11 @@ US sellers only. Prices are rough, as of 4 December 2026; check at checkout. Dig
 | 2 | Barrel jack to screw terminal, 5.5 × 2.1 mm, female | 1 | Amazon multipack | $6 |
 | 3 | **Small transformer, 115 V : 12 V, 1–2 VA**, PCB or chassis | 1 | [Zettler BV301S12010](https://www.digikey.com/en/products/detail/zettler-magnetics/BV301S12010/18880393) (1 VA, 12 V, 83 mA) or [Signal PC-12-100](https://www.digikey.com/en/products/detail/signal-transformer/PC-12-100/952973) | $6–12 |
 | 4 | **Second transformer, 115 V : 15 or 16 V, 1–2 VA**, same family | 1 | Same series at Digi-Key or Mouser | $6–12 |
-| 5 | Bridge rectifier, 600 V 1 A (DF06M), or 1N4007 diodes | 2 (or 10 diodes) | Digi-Key, or an Amazon 1N4007 pack | $2–6 |
+| ~~5~~ | ~~Bridge rectifier~~ **Have:** RadioShack 276-1114 rectifier diodes, 1.5 A 1000 V, two packs of 3. Four make the bridge. Check the bag or the diodes say 1000 V (1N5399) first. | — | | $0 |
 | 6 | 330 kΩ resistors, ¼ W metal film | 10 + spares | | $1–2 |
-| 7 | 6.8 kΩ, ½ W metal film (Rk) | 2 | | $1 |
-| 8 | 8.2 kΩ and 10 kΩ, ½ W (to turn the current down) | 2 each | | $1 |
-| 9 | 470 kΩ, ½ W (bleeder) | 2 | | $1 |
+| ~~7~~ | ~~6.8 kΩ (Rk)~~ **Have:** two RadioShack 3.3 kΩ in series = 6.6 kΩ, close enough | — | | $0 |
+| ~~8~~ | ~~8.2 kΩ and 10 kΩ~~ **Have:** 4.7 kΩ + 3.3 kΩ in series = 8.0 kΩ, and the 10 kΩ | — | | $0 |
+| ~~9~~ | ~~470 kΩ bleeder~~ **Have:** RadioShack 1 MΩ, or two in parallel (500 kΩ) | — | | $0 |
 | 10 | 0.033 µF film capacitor, 630 V | 2 | WIMA, Kemet or Vishay film at Digi-Key/Mouser | $1–3 |
 | 11 | **Pin receptacles for the tube's 1 mm pins** | 20 | Mill-Max solder-cup receptacles, e.g. [0375-0-67-80-02-27-10-0](https://www.digikey.com/en/products/detail/mill-max-manufacturing-corp/0375-0-67-80-02-27-10-0/3045379) (takes 1.02–1.27 mm pins). Check the range covers 1.0 mm before ordering. | $10–15 |
 | 12 | Perfboard (for the HV side and the tube) | 2 | Amazon | $5 |
@@ -104,9 +104,27 @@ US sellers only. Prices are rough, as of 4 December 2026; check at checkout. Dig
 | 15 | Clear plastic box or lid to cover the HV side | 1 | Any | $5–8 |
 | 16 | Switched power strip | 1 | Probably have one | $0–10 |
 | 17 | USB power bank or phone charger for the Uno | 1 | Probably have one | $0 |
-| 18 | 10 LEDs and 10 × 1 kΩ (dry run) | 10 | Probably have them | $0–5 |
+| 18 | 10 LEDs (dry run). **Have** the 1 kΩ resistors (blue metal-film strip) | 10 | Amazon LED assortment, if you have no LEDs | $0–6 |
 
-Total: roughly $75–135.
+Total: roughly $70–125 after what you have.
+
+### What you already have (checked from photos, 6 December 2026)
+
+| Part | Use it? |
+|---|---|
+| Arduino Uno | **Yes.** This is the board for the test. |
+| Arduino 101 (Intel) | **No.** Its pins give 3.3 V, and the tube needs the chosen starter raised by at least 5 V. |
+| Grove Base Shield | Not needed. Wire straight to the Uno's headers. |
+| YX640 adjustable regulator (0–30 V, with display) | **Not for this.** It's a low-voltage DC supply. Keep it away from the HV side. |
+| RadioShack 276-1114 diodes, 1.5 A 1000 V (6) | **Yes:** the bridge (item 5). |
+| RadioShack 1N4003 diodes, 200 V (2) | **Not on the HV side.** The supply can reach about 200 V peak with no load, so 200 V diodes have no margin. |
+| 5.1 V zener diodes, 1N4733A (2) | Not needed. |
+| 3.3 kΩ, 4.7 kΩ, 10 kΩ, 1 MΩ (RadioShack carbon film) | **Yes:** Rk, the lower-current options, the bleeder (items 7–9). |
+| 100 kΩ (RadioShack, 5) | Not as starter resistors. 100 kΩ is Philips's absolute minimum and there are only five; buy the 330 kΩ. |
+| 1 kΩ (RadioShack and the blue strip) | **Yes:** the LED dry run. |
+| 10 Ω, 100 Ω, 220 Ω, 470 Ω | Not needed. |
+
+Total before this check: roughly $75–135.
 
 Why two transformers (items 3 and 4)? They give two supply voltages to compare. My estimate is about 100 V eff (140 V peak) from the 12 V one, inside Philips's 90–150 V range, and about 80 V eff (110 V peak) from the 16 V one, close to what Aaron wrote. The real figures depend on the parts, so you'll measure them in step 3.
 
@@ -132,7 +150,7 @@ Pick a used tube, not one of the NOS ones. The getter flash inside the dome shou
 Upload the sketch from the Mac. Put an LED and 1 kΩ from each of D2–D11 to GND. You should see one LED at a time, stepping 0 to 9 once a second. In the Serial Monitor (9600 baud), type `7`: only D9's LED lights. Unplug.
 
 ### Step 2. Build the tube board (no HV)
-Solder 13 receptacles in the B13B circle on perfboard (or wire them flying, insulated, if the circle's hard to lay out). Add the 330 kΩ resistors on the tube board, right at the starter receptacles, so that only the low-voltage ends leave the board. Add Rk, the 0.033 µF, and terminals for anode and cathode. Label pin 1. Check with the meter: each starter terminal to its Arduino-side end reads 330 kΩ, and nothing is shorted to anything else.
+Solder 13 receptacles in the B13B circle on perfboard (or wire them flying, insulated, if the circle's hard to lay out). Add the 330 kΩ resistors on the tube board, right at the starter receptacles, so that only the low-voltage ends leave the board. Add Rk (two 3.3 kΩ in series), the 0.033 µF, and terminals for anode and cathode. Label pin 1. Check with the meter: each starter terminal to its Arduino-side end reads 330 kΩ, and nothing is shorted to anything else.
 
 ### Step 3. Build the supply and measure it (no tube, no Arduino)
 Wire adapter → transformer (12 V winding) → bridge, with the bleeder. Start with the **12 V** transformer (item 3).
