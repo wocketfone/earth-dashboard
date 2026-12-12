@@ -1,21 +1,21 @@
 {
- "made": "2026-12-11T20:52:59.269Z",
+ "made": "2026-12-12T08:14:56.991Z",
  "era": 0,
  "tubes": {
   "LITHO": {
    "ok": true,
    "source": "litho-usgs",
    "unit": "joules",
-   "latest": "2026-12-11",
+   "latest": "2026-12-12",
    "values": [
-    12785241581706.082,
-    48624703767908350,
-    206944286702463940
+    8804169876171.098,
+    48620722696202820,
+    206225903859581660
    ],
    "positions": [
-    -1.171,
+    -1.552,
     -0.042,
-    -0.911
+    -0.918
    ],
    "digits": "454"
   },
@@ -23,17 +23,17 @@
    "ok": true,
    "source": "ocean-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-09",
+   "latest": "2026-12-10",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 20.426.",
    "values": [
-    0.524639999999998,
-    0.465173333333329,
-    20.904309589041112
+    0.5317933333333329,
+    0.4666099999999993,
+    20.905547945205495
    ],
    "positions": [
-    3.498,
-    3.101,
-    1.594
+    3.545,
+    3.111,
+    1.598
    ],
    "digits": "886"
   },
@@ -41,17 +41,17 @@
    "ok": true,
    "source": "atmos-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-09",
+   "latest": "2026-12-10",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 14.5.",
    "values": [
-    0.45535333333333305,
-    0.49501444444444154,
-    15.067575342465759
+    0.46682666666666606,
+    0.4965833333333318,
+    15.068846575342471
    ],
    "positions": [
-    2.277,
-    2.475,
-    1.892
+    2.334,
+    2.483,
+    1.896
    ],
    "digits": "777"
   },
@@ -143,7 +143,7 @@
    "digits": "767"
   },
   "SOLAR": {
-   "ok": true,
+   "ok": false,
    "source": "solar-silso + solar-eisn",
    "unit": "sunspot number",
    "latest": "2026-12-11",
@@ -157,13 +157,14 @@
     0.01,
     0.974
    ],
-   "digits": "556"
+   "digits": "556",
+   "note": "Holding the last reading. fetch failed"
   }
  },
  "frame": {
   "v": 1,
-  "seq": 141,
-  "made": "2026-12-11T20:52:59.269Z",
+  "seq": 142,
+  "made": "2026-12-12T08:14:56.991Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
@@ -175,9 +176,9 @@
    "555555555"
   ],
   "slow": [
-   "000001110",
-   "000000000",
-   "000000000",
+   "000001111",
+   "000000001",
+   "000000001",
    "000000000"
   ]
  }
