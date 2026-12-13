@@ -1,19 +1,19 @@
 {
- "made": "2026-12-12T17:44:06.139Z",
+ "made": "2026-12-13T09:07:42.725Z",
  "era": 0,
  "tubes": {
   "LITHO": {
    "ok": true,
    "source": "litho-usgs",
    "unit": "joules",
-   "latest": "2026-12-12",
+   "latest": "2026-12-13",
    "values": [
-    16737999299011.172,
-    48629842019934950,
-    206226228466362020
+    25179795482179.113,
+    48630331080846470,
+    206231032658683840
    ],
    "positions": [
-    -0.896,
+    -0.479,
     -0.042,
     -0.918
    ],
@@ -23,17 +23,17 @@
    "ok": true,
    "source": "ocean-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 20.426.",
    "values": [
-    0.5317933333333329,
-    0.4666099999999993,
-    20.905547945205495
+    0.5371799999999993,
+    0.4680244444444419,
+    20.906808219178096
    ],
    "positions": [
-    3.545,
-    3.111,
-    1.598
+    3.581,
+    3.12,
+    1.603
    ],
    "digits": "886"
   },
@@ -41,17 +41,17 @@
    "ok": true,
    "source": "atmos-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-10",
+   "latest": "2026-12-11",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 14.5.",
    "values": [
-    0.46682666666666606,
-    0.4965833333333318,
-    15.068846575342471
+    0.448246666666666,
+    0.4983200000000032,
+    15.069978082191785
    ],
    "positions": [
-    2.334,
-    2.483,
-    1.896
+    2.241,
+    2.492,
+    1.9
    ],
    "digits": "777"
   },
@@ -146,30 +146,30 @@
    "ok": true,
    "source": "solar-silso + solar-eisn",
    "unit": "sunspot number",
-   "latest": "2026-12-12",
+   "latest": "2026-12-13",
    "values": [
-    54,
-    57.077777777777776,
-    81.01095890410959
+    16,
+    56.766666666666666,
+    80.82739726027397
    ],
    "positions": [
-    -0.132,
-    0.006,
-    0.97
+    -2.364,
+    -0.008,
+    0.963
    ],
-   "digits": "556"
+   "digits": "356"
   }
  },
  "frame": {
   "v": 1,
-  "seq": 149,
-  "made": "2026-12-12T17:44:06.139Z",
+  "seq": 150,
+  "made": "2026-12-13T09:07:42.725Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
   "glow": "",
   "d": [
-   "487279675",
+   "487279673",
    "587379665",
    "467377776",
    "555555555"
