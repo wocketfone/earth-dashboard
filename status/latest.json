@@ -1,5 +1,5 @@
 {
- "made": "2026-12-18T19:31:21.829Z",
+ "made": "2026-12-18T20:09:16.081Z",
  "era": 0,
  "tubes": {
   "LITHO": {
@@ -8,12 +8,12 @@
    "unit": "joules",
    "latest": "2026-12-18",
    "values": [
-    2871013433890615.5,
-    51137544423472200,
-    208866191362327940
+    2882233618433635,
+    51139864292567540,
+    208868511231423260
    ],
    "positions": [
-    4.36,
+    4.364,
     0.035,
     -0.894
    ],
@@ -73,7 +73,7 @@
    "digits": "223"
   },
   "CHEMO": {
-   "ok": true,
+   "ok": false,
    "source": "chemo-daily",
    "unit": "ppm",
    "latest": "2026-12-17",
@@ -87,7 +87,8 @@
     1.881,
     1.844
    ],
-   "digits": "777"
+   "digits": "777",
+   "note": "Holding the last reading. fetch failed"
   },
   "CYCLO": {
    "ok": true,
@@ -143,7 +144,7 @@
    "digits": "767"
   },
   "SOLAR": {
-   "ok": false,
+   "ok": true,
    "source": "solar-silso + solar-eisn",
    "unit": "sunspot number",
    "latest": "2026-12-18",
@@ -157,14 +158,13 @@
     0.035,
     0.944
    ],
-   "digits": "556",
-   "note": "Holding the last reading. fetch failed"
+   "digits": "556"
   }
  },
  "frame": {
   "v": 1,
-  "seq": 158,
-  "made": "2026-12-18T19:31:21.829Z",
+  "seq": 159,
+  "made": "2026-12-18T20:09:16.081Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
@@ -176,9 +176,9 @@
    "555555555"
   ],
   "slow": [
-   "000001111",
-   "000000001",
-   "000000001",
+   "000011110",
+   "000010000",
+   "000010000",
    "000000000"
   ]
  }
