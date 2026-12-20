@@ -1,5 +1,5 @@
 {
- "made": "2026-12-20T03:48:24.487Z",
+ "made": "2026-12-20T09:57:02.000Z",
  "era": 0,
  "tubes": {
   "LITHO": {
@@ -8,13 +8,13 @@
    "unit": "joules",
    "latest": "2026-12-20",
    "values": [
-    102476362383974.2,
-    50957185174210830,
-    208951029625170880
+    71188835550610.44,
+    50969237932294540,
+    208947233451330000
    ],
    "positions": [
-    0.955,
-    0.029,
+    0.583,
+    0.03,
     -0.893
    ],
    "digits": "654"
@@ -23,17 +23,17 @@
    "ok": true,
    "source": "ocean-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-17",
+   "latest": "2026-12-18",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 20.426.",
    "values": [
-    0.5205333333333328,
-    0.47609333333333126,
-    20.91467671232878
+    0.5296266666666654,
+    0.4775288888888838,
+    20.916073972602756
    ],
    "positions": [
-    3.47,
-    3.174,
-    1.629
+    3.531,
+    3.184,
+    1.634
    ],
    "digits": "886"
   },
@@ -41,17 +41,17 @@
    "ok": true,
    "source": "atmos-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-17",
+   "latest": "2026-12-18",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 14.5.",
    "values": [
-    0.3291800000000027,
-    0.5056377777777801,
-    15.076819178082197
+    0.2765399999999989,
+    0.506592222222217,
+    15.077380821917806
    ],
    "positions": [
-    1.646,
-    2.528,
-    1.923
+    1.383,
+    2.533,
+    1.925
    ],
    "digits": "777"
   },
@@ -143,28 +143,27 @@
    "digits": "767"
   },
   "SOLAR": {
-   "ok": false,
+   "ok": true,
    "source": "solar-silso + solar-eisn",
    "unit": "sunspot number",
    "latest": "2026-12-19",
    "values": [
     41,
-    57.65555555555556,
-    80.2904109589041
+    57.644444444444446,
+    80.28767123287672
    ],
    "positions": [
     -0.762,
-    0.032,
+    0.031,
     0.943
    ],
-   "digits": "456",
-   "note": "Holding the last reading. fetch failed"
+   "digits": "456"
   }
  },
  "frame": {
   "v": 1,
-  "seq": 164,
-  "made": "2026-12-20T03:48:24.487Z",
+  "seq": 165,
+  "made": "2026-12-20T09:57:02.000Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
@@ -176,9 +175,9 @@
    "555555555"
   ],
   "slow": [
-   "000001111",
-   "000000001",
-   "000000001",
+   "000001110",
+   "000000000",
+   "000000000",
    "000000000"
   ]
  }
