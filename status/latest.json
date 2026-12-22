@@ -1,21 +1,21 @@
 {
- "made": "2026-12-21T23:05:53.706Z",
+ "made": "2026-12-22T11:38:00.056Z",
  "era": 0,
  "tubes": {
   "LITHO": {
    "ok": true,
    "source": "litho-usgs",
    "unit": "joules",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "values": [
     21657243041156.477,
-    50936581152166350,
-    208848389281820450
+    50921889400562800,
+    208475255990046370
    ],
    "positions": [
     -0.633,
-    0.029,
-    -0.894
+    0.028,
+    -0.897
    ],
    "digits": "454"
   },
@@ -23,17 +23,17 @@
    "ok": true,
    "source": "ocean-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-19",
+   "latest": "2026-12-20",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 20.426.",
    "values": [
-    0.5412933333333356,
-    0.4791144444444413,
-    20.91750136986303
+    0.5419266666666651,
+    0.4806677777777786,
+    20.91891780821919
    ],
    "positions": [
-    3.609,
-    3.194,
-    1.638
+    3.613,
+    3.204,
+    1.643
    ],
    "digits": "886"
   },
@@ -41,17 +41,17 @@
    "ok": true,
    "source": "atmos-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-19",
+   "latest": "2026-12-20",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 14.5.",
    "values": [
-    0.2948866666666685,
-    0.5072333333333336,
-    15.078005479452056
+    0.32304000000000066,
+    0.5074966666666665,
+    15.078884931506852
    ],
    "positions": [
-    1.474,
-    2.536,
-    1.927
+    1.615,
+    2.537,
+    1.93
    ],
    "digits": "777"
   },
@@ -59,16 +59,16 @@
    "ok": true,
    "source": "cryo-north + cryo-south",
    "unit": "standard deviations",
-   "latest": "2026-12-20",
+   "latest": "2026-12-21",
    "values": [
-    -2.2661445106551343,
-    -2.091069816781511,
-    -1.5183917268022014
+    -2.2013068312940294,
+    -2.100561965240445,
+    -1.5191638333587703
    ],
    "positions": [
-    -3.022,
-    -2.788,
-    -2.025
+    -2.935,
+    -2.801,
+    -2.026
    ],
    "digits": "223"
   },
@@ -113,14 +113,14 @@
    "latest": "2026-10-15",
    "about": "Today and 90 days are the change from the same months a year earlier, in percent. Year is the total over the last twelve months; normal is 21457.",
    "values": [
-    2.306633163323246,
-    3.0731068886574286,
-    31881.251000000004
+    2.597268629073768,
+    3.2938973189382326,
+    31926.361999999994
    ],
    "positions": [
-    1.153,
-    1.537,
-    1.943
+    1.299,
+    1.647,
+    1.952
    ],
    "digits": "667"
   },
@@ -131,14 +131,14 @@
    "latest": "2026-10-15",
    "about": "Today and 90 days are the change in the share from the same months a year earlier, in percentage points. Year is the share over the last twelve months; normal is 20.95.",
    "values": [
-    1.7072167634980744,
-    1.4647176716690353,
-    35.337791481269036
+    1.869608032620114,
+    1.5857388560346806,
+    35.370572444176396
    ],
    "positions": [
-    1.707,
-    1.465,
-    2.398
+    1.87,
+    1.586,
+    2.403
    ],
    "digits": "767"
   },
@@ -146,30 +146,30 @@
    "ok": true,
    "source": "solar-silso + solar-eisn",
    "unit": "sunspot number",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "values": [
-    29,
-    56.5,
-    80.13150684931507
+    18,
+    55.388888888888886,
+    79.96438356164384
    ],
    "positions": [
-    -1.44,
-    -0.019,
-    0.937
+    -2.202,
+    -0.069,
+    0.931
    ],
-   "digits": "456"
+   "digits": "356"
   }
  },
  "frame": {
   "v": 1,
-  "seq": 171,
-  "made": "2026-12-21T23:05:53.706Z",
+  "seq": 172,
+  "made": "2026-12-22T11:38:00.056Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
   "glow": "",
   "d": [
-   "487279674",
+   "487279673",
    "587279665",
    "467377776",
    "555555555"
