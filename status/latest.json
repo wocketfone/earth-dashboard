@@ -1,20 +1,20 @@
 {
- "made": "2026-12-23T10:57:47.163Z",
+ "made": "2026-12-24T07:04:40.547Z",
  "era": 0,
  "tubes": {
   "LITHO": {
    "ok": true,
    "source": "litho-usgs",
    "unit": "joules",
-   "latest": "2026-12-23",
+   "latest": "2026-12-24",
    "values": [
-    11924354052777.84,
-    50915851172822340,
-    208488796043684700
+    25189248406581.89,
+    50927784979799510,
+    208498136360166720
    ],
    "positions": [
-    -1.242,
-    0.028,
+    -0.478,
+    0.029,
     -0.897
    ],
    "digits": "454"
@@ -23,35 +23,35 @@
    "ok": true,
    "source": "ocean-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 20.426.",
    "values": [
-    0.5329333333333324,
-    0.48192777777777707,
-    20.920293150684948
+    0.5280533333333324,
+    0.4830544444444378,
+    20.92163013698632
    ],
    "positions": [
-    3.553,
-    3.213,
-    1.648
+    3.52,
+    3.22,
+    1.652
    ],
-   "digits": "886"
+   "digits": "887"
   },
   "ATMOS": {
    "ok": true,
    "source": "atmos-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 14.5.",
    "values": [
-    0.3663799999999995,
-    0.5085422222222249,
-    15.080065753424662
+    0.3689800000000023,
+    0.5091033333333321,
+    15.081065753424665
    ],
    "positions": [
-    1.832,
-    2.543,
-    1.934
+    1.845,
+    2.546,
+    1.937
    ],
    "digits": "777"
   },
@@ -59,15 +59,15 @@
    "ok": true,
    "source": "cryo-north + cryo-south",
    "unit": "standard deviations",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "values": [
-    -2.2013068312940294,
-    -2.100561965240445,
-    -1.5191638333587703
+    -2.044327635225161,
+    -2.108988359916939,
+    -1.519416526752257
    ],
    "positions": [
-    -2.935,
-    -2.801,
+    -2.726,
+    -2.812,
     -2.026
    ],
    "digits": "223"
@@ -76,11 +76,11 @@
    "ok": true,
    "source": "chemo-daily",
    "unit": "ppm",
-   "latest": "2026-12-21",
+   "latest": "2026-12-22",
    "values": [
-    428.57,
-    428.2645555555556,
-    427.5331506849315
+    428.58,
+    428.2695555555556,
+    427.5377808219177
    ],
    "positions": [
     1.897,
@@ -143,7 +143,7 @@
    "digits": "767"
   },
   "SOLAR": {
-   "ok": true,
+   "ok": false,
    "source": "solar-silso + solar-eisn",
    "unit": "sunspot number",
    "latest": "2026-12-23",
@@ -157,13 +157,14 @@
     -0.112,
     0.922
    ],
-   "digits": "356"
+   "digits": "356",
+   "note": "Holding the last reading. fetch failed"
   }
  },
  "frame": {
   "v": 1,
-  "seq": 174,
-  "made": "2026-12-23T10:57:47.163Z",
+  "seq": 175,
+  "made": "2026-12-24T07:04:40.547Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
@@ -171,13 +172,13 @@
   "d": [
    "487279673",
    "587279665",
-   "467377776",
+   "477377776",
    "555555555"
   ],
   "slow": [
-   "000001110",
-   "000000000",
-   "000000000",
+   "000001111",
+   "000000001",
+   "000000001",
    "000000000"
   ]
  }
