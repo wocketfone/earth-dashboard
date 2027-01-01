@@ -1,5 +1,5 @@
 {
- "made": "2027-01-01T02:11:49.562Z",
+ "made": "2027-01-01T03:56:05.819Z",
  "era": 0,
  "tubes": {
   "LITHO": {
@@ -8,16 +8,16 @@
    "unit": "joules",
    "latest": "2027-01-01",
    "values": [
-    65914117379283.875,
-    50309927499939570,
-    207879210631191140
+    2818382931264.449,
+    50309104379323270,
+    207879210631191170
    ],
    "positions": [
-    0.504,
+    -2.716,
     0.01,
     -0.903
    ],
-   "digits": "654"
+   "digits": "254"
   },
   "OCEAN": {
    "ok": true,
@@ -73,7 +73,7 @@
    "digits": "223"
   },
   "CHEMO": {
-   "ok": true,
+   "ok": false,
    "source": "chemo-daily",
    "unit": "ppm",
    "latest": "2026-09-15",
@@ -87,7 +87,7 @@
     1.854,
     1.817
    ],
-   "note": "The source has not published anything new for a while.",
+   "note": "Holding the last reading. fetch failed",
    "digits": "777"
   },
   "CYCLO": {
@@ -164,14 +164,14 @@
  },
  "frame": {
   "v": 1,
-  "seq": 201,
-  "made": "2027-01-01T02:11:49.562Z",
+  "seq": 202,
+  "made": "2027-01-01T03:56:05.819Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
   "glow": "",
   "d": [
-   "688279675",
+   "288279675",
    "587279665",
    "477377776",
    "555555555"
