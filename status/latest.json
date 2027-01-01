@@ -1,5 +1,5 @@
 {
- "made": "2027-01-01T03:56:05.819Z",
+ "made": "2027-01-01T09:48:06.590Z",
  "era": 0,
  "tubes": {
   "LITHO": {
@@ -8,32 +8,32 @@
    "unit": "joules",
    "latest": "2027-01-01",
    "values": [
-    2818382931264.449,
-    50309104379323270,
-    207879210631191170
+    7632028177497.781,
+    50311922762254536,
+    207848394976232960
    ],
    "positions": [
-    -2.716,
+    -1.698,
     0.01,
     -0.903
    ],
-   "digits": "254"
+   "digits": "354"
   },
   "OCEAN": {
    "ok": true,
    "source": "ocean-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-29",
+   "latest": "2026-12-30",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 20.426.",
    "values": [
-    0.49587333333333206,
-    0.4883555555555539,
-    20.930238356164406
+    0.4953399999999988,
+    0.48899111111110827,
+    20.93143013698632
    ],
    "positions": [
-    3.306,
-    3.256,
-    1.681
+    3.302,
+    3.26,
+    1.685
    ],
    "digits": "887"
   },
@@ -41,17 +41,17 @@
    "ok": true,
    "source": "atmos-daily-ecmwf",
    "unit": "degrees C",
-   "latest": "2026-12-29",
+   "latest": "2026-12-30",
    "about": "Today and 90 days are degrees above the same days of the last ten years. Year is the level; normal is 14.5.",
    "values": [
-    0.6876666666666669,
-    0.5247122222222345,
-    15.090353424657543
+    0.7057733333333331,
+    0.5297477777777857,
+    15.091871232876718
    ],
    "positions": [
-    3.438,
-    2.624,
-    1.968
+    3.529,
+    2.649,
+    1.973
    ],
    "digits": "877"
   },
@@ -73,21 +73,20 @@
    "digits": "223"
   },
   "CHEMO": {
-   "ok": false,
+   "ok": true,
    "source": "chemo-daily",
    "unit": "ppm",
-   "latest": "2026-09-15",
+   "latest": "2026-12-30",
    "values": [
-    428.02,
-    427.7133333333333,
-    426.9741666666666
+    428.65,
+    428.33811111111106,
+    427.5853972602738
    ],
    "positions": [
-    1.869,
-    1.854,
-    1.817
+    1.901,
+    1.885,
+    1.848
    ],
-   "note": "Holding the last reading. fetch failed",
    "digits": "777"
   },
   "CYCLO": {
@@ -147,39 +146,38 @@
    "ok": true,
    "source": "solar-silso + solar-eisn",
    "unit": "sunspot number",
-   "latest": "2026-11-30",
+   "latest": "2027-01-01",
    "values": [
-    48,
-    57.48888888888889,
-    83.84657534246575
+    98,
+    58.186440677966104,
+    80.02994011976048
    ],
    "positions": [
-    -0.412,
-    0.024,
-    1.074
+    1.569,
+    0.055,
+    0.933
    ],
-   "note": "The source has not published anything new for a while.",
-   "digits": "556"
+   "digits": "756"
   }
  },
  "frame": {
   "v": 1,
-  "seq": 202,
-  "made": "2027-01-01T03:56:05.819Z",
+  "seq": 203,
+  "made": "2027-01-01T09:48:06.590Z",
   "poll": 3600,
   "era": 0,
   "ready": false,
   "glow": "",
   "d": [
-   "288279675",
+   "388279677",
    "587279665",
    "477377776",
    "555555555"
   ],
   "slow": [
-   "000011111",
-   "000010001",
-   "000010001",
+   "000001110",
+   "000000000",
+   "000000000",
    "000000000"
   ]
  }
